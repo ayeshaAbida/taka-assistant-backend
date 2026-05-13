@@ -48,6 +48,22 @@ async def ask_document_endpoint(
             "language": "bangla",
             "error": str(e)
         }
+import threading
+import time
+import requests
+
+def keep_alive():
+    while True:
+        try:
+            requests.get("https://taka-assistant-backend.onrender.com")
+            print("✅ Keep alive ping sent")
+        except:
+            pass
+        time.sleep(600)  # ping every 10 minutes
+
+# Start keep alive thread
+thread = threading.Thread(target=keep_alive, daemon=True)
+thread.start()
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
