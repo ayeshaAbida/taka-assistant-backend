@@ -95,6 +95,9 @@ def load_model():
 def detect_currency(image_bytes: bytes) -> dict:
     try:
         image = Image.open(io.BytesIO(image_bytes)).convert('RGB')
+# Resize to speed up inference
+if image.width > 640 or image.height > 640:
+    image = image.resize((640, 640), Image.LANCZOS)
         image_np = np.array(image)
 
         detected_notes = []
